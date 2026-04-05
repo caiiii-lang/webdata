@@ -1,0 +1,53 @@
+{% extends "bili_base.html" %}
+
+{% block title %}图表分析 - {{ app_title }}{% endblock %}
+
+{% block content %}
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">VISUAL ANALYSIS</p>
+      <h1>Bilibili 视频图表分析</h1>
+    </div>
+    <p class="section-note">记录数 {{ overview.total }} · 文本字符量 {{ overview.text_volume }}</p>
+  </section>
+
+  <section class="chart-grid">
+    <article class="panel">
+      <div class="panel-head">
+        <h3>分区分布图</h3>
+        <span>观察热门视频集中在哪些分区</span>
+      </div>
+      <div id="categoryChart" class="chart chart-bars tall-chart"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h3>播放量区间图</h3>
+        <span>观察视频播放量级的分布情况</span>
+      </div>
+      <div id="viewChart" class="chart chart-bars tall-chart"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h3>时长区间图</h3>
+        <span>观察热门视频的时长结构</span>
+      </div>
+      <div id="durationChart" class="chart chart-bars"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h3>标题/简介关键词</h3>
+        <span>用于展示视频主题和内容倾向</span>
+      </div>
+      <div id="keywordChart" class="chart chart-tags"></div>
+    </article>
+  </section>
+
+  <script id="chart-data" type="application/json">{{ chart_payload|tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/bili_charts.js') }}"></script>
+{% endblock %}

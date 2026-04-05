@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }} - {{ app_title }}{% endblock %}
+
+{% block content %}
+  <section class="detail-hero">
+    <div class="detail-rank">TOP {{ movie.rank }}</div>
+    <div class="detail-copy">
+      <p class="eyebrow">MOVIE DETAIL</p>
+      <h1>{{ movie.title }}</h1>
+      <p class="detail-meta">{{ movie.author_or_director }} · {{ movie.publish_year or "未知年份" }} · {{ movie.region }}</p>
+      <p class="detail-tags">{{ movie.category }}</p>
+    </div>
+    <div class="detail-score">
+      <span>豆瓣评分</span>
+      <strong>{{ movie.score }}</strong>
+      <small>{{ movie.votes }} 人评价</small>
+    </div>
+  </section>
+
+  <section class="detail-grid">
+    <article class="panel">
+      <div class="panel-head">
+        <h3>摘要</h3>
+        <span>抓取字段：summary</span>
+      </div>
+      <p class="detail-summary">{{ movie.summary }}</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h3>字段信息</h3>
+        <span>实验3 页面展示</span>
+      </div>
+      <dl class="detail-list">
+        <div><dt>排名</dt><dd>{{ movie.rank }}</dd></div>
+        <div><dt>类别</dt><dd>{{ movie.category }}</dd></div>
+        <div><dt>导演</dt><dd>{{ movie.author_or_director }}</dd></div>
+        <div><dt>年份</dt><dd>{{ movie.publish_year or "未知" }}</dd></div>
+        <div><dt>地区</dt><dd>{{ movie.region }}</dd></div>
+        <div><dt>抓取时间</dt><dd>{{ movie.crawl_time }}</dd></div>
+      </dl>
+      <a class="button button-secondary" href="{{ movie.source_url }}" target="_blank" rel="noreferrer">打开源页面</a>
+    </article>
+  </section>
+{% endblock %}

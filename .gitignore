@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+
+.env
+.venv/
+venv/
+env/
+
+data/*.db
+data/*.db-journal
+data/scratch.db
+data/scratch.db-journal
+
+*.log

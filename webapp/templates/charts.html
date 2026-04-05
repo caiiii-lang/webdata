@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}图表分析 - {{ app_title }}{% endblock %}
+
+{% block content %}
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">VISUAL ANALYSIS</p>
+      <h1>图表分析页</h1>
+    </div>
+    <p class="section-note">记录数 {{ overview.total }} · 平均评分 {{ overview.avg_score }}</p>
+  </section>
+
+  <section class="chart-grid">
+    <article class="panel">
+      <div class="panel-head">
+        <h3>类型分布图</h3>
+        <span>用于观察样本中最常见的电影类型</span>
+      </div>
+      <div id="categoryChart" class="chart chart-bars tall-chart"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h3>评分区间图</h3>
+        <span>用于说明高分电影在样本中的集中情况</span>
+      </div>
+      <div id="scoreChart" class="chart chart-bars tall-chart"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h3>年份趋势图</h3>
+        <span>用于观察高分电影年份分布</span>
+      </div>
+      <div id="yearChart" class="chart chart-line"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h3>摘要关键词</h3>
+        <span>用于替代词云展示电影主题倾向</span>
+      </div>
+      <div id="keywordChart" class="chart chart-tags"></div>
+    </article>
+  </section>
+
+  <script id="chart-data" type="application/json">{{ chart_payload|tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "bili_base.html" %}
+
+{% block title %}数据列表 - {{ app_title }}{% endblock %}
+
+{% block content %}
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">DATA LIST</p>
+      <h1>Bilibili 视频数据列表</h1>
+    </div>
+    <p class="section-note">当前共 {{ total }} 条记录</p>
+  </section>
+
+  <section class="panel filter-panel">
+    <form class="filter-form" method="get" action="{{ url_for('video_list') }}">
+      <label>
+        <span>关键字</span>
+        <input type="text" name="q" value="{{ current_keyword }}" placeholder="标题 / 简介 / UP主 / BV号">
+      </label>
+      <label>
+        <span>分区</span>
+        <select name="category">
+          <option value="">全部分区</option>
+          {% for category in categories %}
+            <option value="{{ category }}" {% if current_category == category %}selected{% endif %}>{{ category }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="button button-primary" type="submit">筛选</button>
+    </form>
+  </section>
+
+  <section class="table-panel">
+    {% for video in videos %}
+      <article class="row-card">
+        <div class="row-rank">{{ video.rank }}</div>
+        <div class="row-body">
+          <div class="row-head">
+            <h3>{{ video.title }}</h3>
+            <span class="score-pill">{{ video.category }}</span>
+          </div>
+          <p class="row-meta">{{ video.uploader }} · {{ video.publish_time }} · {{ video.bvid }}</p>
+          <p class="row-tags">播放 {{ video.view_count }} · 点赞 {{ video.like_count }} · 弹幕 {{ video.danmaku_count }}</p>
+          <p class="row-summary">{{ video.description }}</p>
+        </div>
+        <div class="row-side">
+          <span>时长 {{ video.duration_seconds }} 秒</span>
+          <a href="{{ url_for('detail', video_id=video.id) }}">查看详情</a>
+        </div>
+      </article>
+    {% else %}
+      <article class="empty-state">
+        <h3>没有匹配结果</h3>
+        <p>可以尝试减少关键字或切换分区。</p>
+      </article>
+    {% endfor %}
+  </section>
+
+  <nav class="pagination">
+    <a class="{% if page <= 1 %}disabled{% endif %}" href="{{ url_for('video_list', q=current_keyword, category=current_category, page=page-1) }}">上一页</a>
+    <span>第 {{ page }} / {{ total_pages }} 页</span>
+    <a class="{% if page >= total_pages %}disabled{% endif %}" href="{{ url_for('video_list', q=current_keyword, category=current_category, page=page+1) }}">下一页</a>
+  </nav>
+{% endblock %}

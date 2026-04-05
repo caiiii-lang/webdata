@@ -1,0 +1,93 @@
+{% extends "bili_base.html" %}
+
+{% block title %}首页 - {{ app_title }}{% endblock %}
+
+{% block content %}
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <p class="eyebrow">BILIBILI DATA LAB</p>
+      <h1>把 B 站排行榜视频做成可查询、可分析、可演示的网站</h1>
+      <p class="hero-text">
+        这个演示站点承接实验1和实验2的 Bilibili 爬虫结果，默认展示 B 站全站热门/排行榜样例数据，
+        用于完成实验3的数据查询与可视化展示。
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{{ url_for('video_list') }}">查看完整数据</a>
+        <a class="button button-secondary" href="{{ url_for('charts') }}">打开图表页</a>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <article class="metric-card">
+        <span>视频总数</span>
+        <strong>{{ overview.total }}</strong>
+      </article>
+      <article class="metric-card">
+        <span>总播放量</span>
+        <strong>{{ overview.total_views }}</strong>
+      </article>
+      <article class="metric-card">
+        <span>总点赞量</span>
+        <strong>{{ overview.total_likes }}</strong>
+      </article>
+      <article class="metric-card">
+        <span>最高频分区</span>
+        <strong>{{ overview.top_category }}</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">OVERVIEW</p>
+      <h2>核心概览</h2>
+    </div>
+    <p class="section-note">平均时长 {{ overview.avg_duration }}，最近发布时间 {{ overview.latest_publish_time }}</p>
+  </section>
+
+  <section class="chart-grid compact-grid">
+    <article class="panel">
+      <div class="panel-head">
+        <h3>分区分布</h3>
+        <span>按视频分区统计</span>
+      </div>
+      <div id="categoryChart" class="chart chart-bars"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head">
+        <h3>播放量区间</h3>
+        <span>观察热门视频的量级分布</span>
+      </div>
+      <div id="viewChart" class="chart chart-bars"></div>
+    </article>
+  </section>
+
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">SAMPLE ROWS</p>
+      <h2>样例视频</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('video_list') }}">查看全部</a>
+  </section>
+
+  <section class="movie-grid">
+    {% for video in videos %}
+      <article class="movie-card">
+        <div class="movie-rank">TOP {{ video.rank }}</div>
+        <h3>{{ video.title }}</h3>
+        <p class="movie-meta">{{ video.uploader }} · {{ video.publish_time[:10] }}</p>
+        <p class="movie-tags">{{ video.category }} · 时长 {{ video.duration_seconds }}s</p>
+        <p class="movie-summary">{{ video.description }}</p>
+        <div class="movie-foot">
+          <span>播放 {{ video.view_count }}</span>
+          <a href="{{ url_for('detail', video_id=video.id) }}">详情</a>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <script id="chart-data" type="application/json">{{ chart_payload|tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/bili_charts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ app_title }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}">
+          <span class="brand-mark">BZ</span>
+          <span class="brand-copy">
+            <strong>{{ app_title }}</strong>
+            <small>Bilibili Ranking Data Lab</small>
+          </span>
+        </a>
+        <nav class="site-nav">
+          <a href="{{ url_for('index') }}">首页</a>
+          <a href="{{ url_for('video_list') }}">数据列表</a>
+          <a href="{{ url_for('charts') }}">图表分析</a>
+        </nav>
+      </header>
+
+      <main class="page-main">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="site-footer">
+        <span>WEB数据管理实验项目</span>
+        <span>Bilibili 热门/排行榜视频分析</span>
+      </footer>
+    </div>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "bili_base.html" %}
+
+{% block title %}{{ video.title }} - {{ app_title }}{% endblock %}
+
+{% block content %}
+  <section class="detail-hero">
+    <div class="detail-rank">TOP {{ video.rank }}</div>
+    <div class="detail-copy">
+      <p class="eyebrow">VIDEO DETAIL</p>
+      <h1>{{ video.title }}</h1>
+      <p class="detail-meta">{{ video.uploader }} · {{ video.publish_time }}</p>
+      <p class="detail-tags">{{ video.category }} · BV {{ video.bvid }}</p>
+    </div>
+    <div class="detail-score">
+      <span>播放 / 点赞</span>
+      <strong>{{ video.view_count }}</strong>
+      <small>{{ video.like_count }} 点赞</small>
+    </div>
+  </section>
+
+  <section class="detail-grid">
+    <article class="panel">
+      <div class="panel-head">
+        <h3>简介</h3>
+        <span>抓取字段：description</span>
+      </div>
+      <p class="detail-summary">{{ video.description }}</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h3>字段信息</h3>
+        <span>实验3 页面展示</span>
+      </div>
+      <dl class="detail-list">
+        <div><dt>排名</dt><dd>{{ video.rank }}</dd></div>
+        <div><dt>分区</dt><dd>{{ video.category }}</dd></div>
+        <div><dt>UP主</dt><dd>{{ video.uploader }}</dd></div>
+        <div><dt>BV号</dt><dd>{{ video.bvid }}</dd></div>
+        <div><dt>AID</dt><dd>{{ video.aid }}</dd></div>
+        <div><dt>时长</dt><dd>{{ video.duration_seconds }} 秒</dd></div>
+        <div><dt>播放量</dt><dd>{{ video.view_count }}</dd></div>
+        <div><dt>弹幕数</dt><dd>{{ video.danmaku_count }}</dd></div>
+        <div><dt>评论数</dt><dd>{{ video.reply_count }}</dd></div>
+        <div><dt>收藏数</dt><dd>{{ video.favorite_count }}</dd></div>
+      </dl>
+      <a class="button button-secondary" href="{{ video.video_url }}" target="_blank" rel="noreferrer">打开源页面</a>
+    </article>
+  </section>
+{% endblock %}

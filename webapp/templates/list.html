@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}数据列表 - {{ app_title }}{% endblock %}
+
+{% block content %}
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">DATA LIST</p>
+      <h1>电影数据列表</h1>
+    </div>
+    <p class="section-note">当前共 {{ total }} 条记录</p>
+  </section>
+
+  <section class="panel filter-panel">
+    <form class="filter-form" method="get" action="{{ url_for('movie_list') }}">
+      <label>
+        <span>关键字</span>
+        <input type="text" name="q" value="{{ current_keyword }}" placeholder="电影名 / 摘要 / 导演">
+      </label>
+      <label>
+        <span>分类</span>
+        <select name="category">
+          <option value="">全部分类</option>
+          {% for category in categories %}
+            <option value="{{ category }}" {% if current_category == category %}selected{% endif %}>{{ category }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="button button-primary" type="submit">筛选</button>
+    </form>
+  </section>
+
+  <section class="table-panel">
+    {% for movie in movies %}
+      <article class="row-card">
+        <div class="row-rank">{{ movie.rank }}</div>
+        <div class="row-body">
+          <div class="row-head">
+            <h3>{{ movie.title }}</h3>
+            <span class="score-pill">{{ movie.score }}</span>
+          </div>
+          <p class="row-meta">{{ movie.author_or_director }} · {{ movie.publish_year or "未知年份" }} · {{ movie.region }}</p>
+          <p class="row-tags">{{ movie.category }}</p>
+          <p class="row-summary">{{ movie.summary }}</p>
+        </div>
+        <div class="row-side">
+          <span>{{ movie.votes }} 人评价</span>
+          <a href="{{ url_for('detail', movie_id=movie.id) }}">查看详情</a>
+        </div>
+      </article>
+    {% else %}
+      <article class="empty-state">
+        <h3>没有匹配结果</h3>
+        <p>可以尝试减少关键字或切换分类。</p>
+      </article>
+    {% endfor %}
+  </section>
+
+  <nav class="pagination">
+    <a class="{% if page <= 1 %}disabled{% endif %}" href="{{ url_for('movie_list', q=current_keyword, category=current_category, page=page-1) }}">上一页</a>
+    <span>第 {{ page }} / {{ total_pages }} 页</span>
+    <a class="{% if page >= total_pages %}disabled{% endif %}" href="{{ url_for('movie_list', q=current_keyword, category=current_category, page=page+1) }}">下一页</a>
+  </nav>
+{% endblock %}

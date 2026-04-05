@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - {{ app_title }}{% endblock %}
+
+{% block content %}
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <p class="eyebrow">WEB DATA MANAGEMENT LAB</p>
+      <h1>把爬虫数据变成可检索、可分析、可演示的网站</h1>
+      <p class="hero-text">
+        这个演示站点承接实验1、实验2的数据结果，默认展示豆瓣 Top250 电影样例数据，
+        用于完成实验3的数据查询与可视化展示。
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{{ url_for('movie_list') }}">查看完整数据</a>
+        <a class="button button-secondary" href="{{ url_for('charts') }}">打开图表页</a>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <article class="metric-card">
+        <span>记录总数</span>
+        <strong>{{ overview.total }}</strong>
+      </article>
+      <article class="metric-card">
+        <span>平均评分</span>
+        <strong>{{ overview.avg_score }}</strong>
+      </article>
+      <article class="metric-card">
+        <span>年份范围</span>
+        <strong>{{ overview.year_range }}</strong>
+      </article>
+      <article class="metric-card">
+        <span>最高频分类</span>
+        <strong>{{ overview.top_category }}</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">OVERVIEW</p>
+      <h2>核心概览</h2>
+    </div>
+    <p class="section-note">总评价人数 {{ overview.total_votes }}，摘要文本字符量 {{ overview.text_volume }}</p>
+  </section>
+
+  <section class="chart-grid compact-grid">
+    <article class="panel">
+      <div class="panel-head">
+        <h3>分类分布</h3>
+        <span>按电影类型统计</span>
+      </div>
+      <div id="categoryChart" class="chart chart-bars"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head">
+        <h3>评分区间</h3>
+        <span>观察高分段集中程度</span>
+      </div>
+      <div id="scoreChart" class="chart chart-bars"></div>
+    </article>
+  </section>
+
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">SAMPLE ROWS</p>
+      <h2>数据样例</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('movie_list') }}">查看全部</a>
+  </section>
+
+  <section class="movie-grid">
+    {% for movie in movies %}
+      <article class="movie-card">
+        <div class="movie-rank">TOP {{ movie.rank }}</div>
+        <h3>{{ movie.title }}</h3>
+        <p class="movie-meta">{{ movie.publish_year or "未知年份" }} · {{ movie.region }}</p>
+        <p class="movie-tags">{{ movie.category }}</p>
+        <p class="movie-summary">{{ movie.summary }}</p>
+        <div class="movie-foot">
+          <span>评分 {{ movie.score }}</span>
+          <a href="{{ url_for('detail', movie_id=movie.id) }}">详情</a>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <script id="chart-data" type="application/json">{{ chart_payload|tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}
